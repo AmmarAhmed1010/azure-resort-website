@@ -114,23 +114,36 @@ function Header() {
     window.addEventListener('keydown', close)
     return () => window.removeEventListener('keydown', close)
   }, [])
-  return <header className="site-header">
+  return <>
+  <header className="site-header">
     <div className="header-inner">
-      <nav className="desktop-nav nav-left" aria-label="Resort navigation">
-        {links.slice(0, 2).map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
-      </nav>
       <Brand />
-      <nav className="desktop-nav nav-right" aria-label="Discover navigation">
-        {links.slice(2).map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
-      </nav>
+      <span className="header-location">Maldives · Indian Ocean</span>
       <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
         {open ? 'Close' : 'Menu'} <span className={open ? 'menu-icon is-open' : 'menu-icon'}><i /><i /></span>
       </button>
     </div>
+    <nav className="desktop-nav header-navigation" aria-label="Main navigation">
+      {links.map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
+    </nav>
     {open && <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
       {links.map(([label, id]) => <a key={id} href={'#' + id} onClick={() => setOpen(false)}>{label}<Arrow /></a>)}
     </nav>}
   </header>
+  <nav className="mobile-quick-nav" aria-label="Quick navigation">
+    {links.map(([label, id], index) => <a key={id} href={'#' + id} onClick={() => setOpen(false)}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        {[
+          <path key="resort" d="M3 12 12 4l9 8M5 11v9h14v-9M9 20v-6h6v6" />,
+          <path key="stays" d="M3 17V8m0 6h18v6m-18-3h18M6 14v-4h5a3 3 0 0 1 3 3v1m0-4h4a3 3 0 0 1 3 3v1" />,
+          <path key="experiences" d="M3 16c3-3 6-3 9 0s6 3 9 0M3 20c3-3 6-3 9 0s6 3 9 0M7 11a5 5 0 0 1 10 0" />,
+          <path key="gallery" d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01" />,
+        ][index]}
+      </svg>
+      <span>{['Resort', 'Stays', 'Experiences', 'Gallery'][index]}</span>
+    </a>)}
+  </nav>
+  </>
 }
 function Hero() {
   const ref = useRef(null)
@@ -153,7 +166,6 @@ function Hero() {
       <img src={photo('villa-hero')} alt="An oceanfront thatched villa and infinity pool in the warm afternoon light" fetchPriority="high" />
     </div>
     <div className="hero-shade" />
-    <Header />
     <div className="hero-content wrap">
       <div>
         <p className="hero-kicker"><span /> A private coastal sanctuary</p>
@@ -310,7 +322,7 @@ function Footer() {
 }
 function App() {
   useSmoothScroll()
-  return <><a href="#resort" className="skip-link">Skip to content</a><main><Hero /><Intro /><Stays /><Experiences /><Gallery /><Closing /></main><Footer /></>
+  return <><a href="#resort" className="skip-link">Skip to content</a><Header /><main><Hero /><Intro /><Stays /><Experiences /><Gallery /><Closing /></main><Footer /></>
 }
 createRoot(document.getElementById('root')).render(<App />)
 
