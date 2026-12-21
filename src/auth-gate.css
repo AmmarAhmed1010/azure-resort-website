@@ -1,0 +1,84 @@
+.resort-auth-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(115deg, rgba(10, 35, 46, .84), rgba(13, 45, 56, .46)),
+    url('/images/villa-hero.webp') center / cover;
+  color: #f5f1e8;
+}
+.resort-auth-card {
+  width: min(100%, 460px);
+  padding: clamp(26px, 5vw, 44px);
+  border: 1px solid rgba(211, 183, 130, .4);
+  border-radius: 12px;
+  background: rgba(16, 43, 53, .97);
+  box-shadow: 0 20px 70px rgba(4, 21, 29, .3);
+}
+.resort-auth-lock {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+  border: 1px solid #8e7852;
+  border-radius: 50%;
+  color: #dfc38e;
+  background: #294653;
+}
+.resort-auth-lock svg { width: 23px; height: 23px; }
+.resort-auth-brand { color: #dfc38e; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.resort-auth-card h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(55px, 8vw, 74px);
+  line-height: .95;
+  margin: 10px 0 12px;
+  text-shadow: none;
+}
+.resort-auth-description { color: #c5d3d5; font-size: 15px; line-height: 1.5; }
+.resort-auth-fields { display: grid; gap: 9px; margin-top: 26px; }
+.resort-auth-fields label { font-size: 14px; font-weight: 600; }
+.resort-auth-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 12px;
+  background: #102a35;
+  color: #fffdf7;
+  border: 1px solid #526d77;
+  border-radius: 5px;
+  font: inherit;
+}
+.resort-auth-fields input:focus-visible, .resort-auth-fields button:focus-visible {
+  outline: 2px solid #dfc38e;
+  outline-offset: 2px;
+}
+.resort-auth-password { position: relative; }
+.resort-auth-password input { padding-right: 48px; }
+.resort-auth-password button {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  color: #c5d3d5;
+}
+.resort-auth-password svg { width: 21px; height: 21px; }
+.resort-auth-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px;
+  background: #e6d2a9;
+  color: #102f3b;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.resort-auth-submit:hover { background: #f4ead5; }
+.resort-auth-submit:disabled { opacity: .7; cursor: wait; }
+.resort-auth-error, .header-auth-error { color: #ffb8ae; font-size: 13px; }
+.header-auth-error { padding: 8px 6%; }
