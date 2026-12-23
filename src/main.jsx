@@ -1,4 +1,3 @@
-import AuthGate, { useResortAuth } from './AuthGate.jsx'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
@@ -109,8 +108,6 @@ function Arrow({ direction = 'right' }) {
 }
 function Header() {
   const [open, setOpen] = useState(false)
-  const { signOut, busy } = useResortAuth()
-  const [authError, setAuthError] = useState('')
   useEffect(() => {
     const close = e => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', close)
@@ -122,18 +119,11 @@ function Header() {
       <Brand />
       <div className="header-actions">
         <span className="header-location">Maldives · Indian Ocean</span>
-        <button className="account-trigger" type="button" disabled={busy} onClick={async () => {
-          setAuthError('')
-          try { await signOut() } catch { setAuthError('Could not sign out. Please try again.') }
-        }}>
-          Sign out
-        </button>
         <button className="menu-toggle" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? 'Close' : 'Menu'} <span className={open ? 'menu-icon is-open' : 'menu-icon'}><i /><i /></span>
         </button>
       </div>
     </div>
-    {authError && <p className="header-auth-error" role="alert">{authError}</p>}
     <nav className="desktop-nav header-navigation" aria-label="Main navigation">
       {links.map(([label, id]) => <a key={id} href={'#' + id}>{label}</a>)}
     </nav>
@@ -335,5 +325,5 @@ function App() {
   useSmoothScroll()
   return <><a href="#resort" className="skip-link">Skip to content</a><Header /><main><Hero /><Intro /><Stays /><Experiences /><Gallery /><Closing /></main><Footer /></>
 }
-createRoot(document.getElementById('root')).render(<AuthGate brand="AZURE RESORT"><App /></AuthGate>)
+createRoot(document.getElementById('root')).render(<App />)
 
